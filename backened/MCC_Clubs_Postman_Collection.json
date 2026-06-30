@@ -1,0 +1,527 @@
+{
+  "info": {
+    "_postman_id": "8c01f6ee-a764-4e4f-b6ff-60476f4e130a",
+    "name": "MCC Clubs Management System API",
+    "description": "Comprehensive API collection for the Club Management System backend, containing routes for Authentication, Clubs, Join Requests, Notifications, Events, Event Registration, OTP Attendance, and Dashboards.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reg_no\": \"STUDENT001\",\n  \"password\": \"password123\",\n  \"name\": \"Jane Doe\",\n  \"year\": 1,\n  \"department\": \"Computer Science\",\n  \"phone\": \"9876543210\",\n  \"gender\": \"Female\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reg_no\": \"STUDENT001\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout Student",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clubs & Join Requests",
+      "item": [
+        {
+          "name": "Get Available Clubs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/clubs?page=1&limit=10&search=coding",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clubs"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "coding" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Join Request",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/clubs/:clubId/request",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clubs", ":clubId", "request"],
+              "variable": [{ "key": "clubId", "value": "6a3f77cc76a15fead60476f4" }]
+            }
+          }
+        },
+        {
+          "name": "Get My Join Requests",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/join-requests/me?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "join-requests", "me"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Join Request",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/join-requests/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "join-requests", ":id"],
+              "variable": [{ "key": "id", "value": "request_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Get Club Pending Requests (Head Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/join-requests/club/:clubId?page=1&limit=10&status=pending",
+              "host": ["{{base_url}}"],
+              "path": ["api", "join-requests", "club", ":clubId"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "status", "value": "pending" }
+              ],
+              "variable": [{ "key": "clubId", "value": "6a3f77cc76a15fead60476f4" }]
+            }
+          }
+        },
+        {
+          "name": "Approve Join Request (Head Only)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/join-requests/:id/approve",
+              "host": ["{{base_url}}"],
+              "path": ["api", "join-requests", ":id", "approve"],
+              "variable": [{ "key": "id", "value": "request_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Reject Join Request (Head Only)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/join-requests/:id/reject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "join-requests", ":id", "reject"],
+              "variable": [{ "key": "id", "value": "request_id_here" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Create Club Notification (Head Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Urgent Coding Hackathon Meeting\",\n  \"message\": \"Please attend the general meeting today at 4 PM in the Lab.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/notifications?page=1&limit=10&search=meeting&read=false",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "meeting" },
+                { "key": "read", "value": "false" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification as Read",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/notifications/:id/read",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", ":id", "read"],
+              "variable": [{ "key": "id", "value": "notification_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Count",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/notifications/unread-count",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "unread-count"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events & Registrations",
+      "item": [
+        {
+          "name": "Create Event (Head Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_name\": \"Internal Hackathon 2026\",\n  \"description\": \"A 24-hour coding marathon with prizes.\",\n  \"venue\": \"Newton Hall\",\n  \"date\": \"2026-07-15\",\n  \"start_time\": \"09:00 AM\",\n  \"end_time\": \"05:00 PM\",\n  \"capacity\": 50,\n  \"type\": \"slot-limited\",\n  \"credits\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"]
+            }
+          }
+        },
+        {
+          "name": "Get Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events?page=1&limit=10&status=upcoming&type=slot-limited",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "status", "value": "upcoming" },
+                { "key": "type", "value": "slot-limited" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":id"],
+              "variable": [{ "key": "id", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Update Event (Head Only)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venue\": \"Updated Campus Lab 3\",\n  \"capacity\": 60\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":id"],
+              "variable": [{ "key": "id", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Delete Event (Head Only)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":id"],
+              "variable": [{ "key": "id", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Register for Event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "register"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Cancel Event Registration",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "register"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Get My Event Registrations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/my-registrations?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "my-registrations"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Participants (Head Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/registrations?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "registrations"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OTP & Attendance",
+      "item": [
+        {
+          "name": "Start Attendance (Head Only)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/attendance/start",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "attendance", "start"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Close Attendance (Head Only)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/attendance/close",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "attendance", "close"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Submit OTP (Student)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/attendance",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "attendance"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Get Pending Attendance Requests (Head Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/attendance/pending?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "attendance", "pending"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Approve Attendance (Head Only)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/attendance/:attendanceId/approve",
+              "host": ["{{base_url}}"],
+              "path": ["api", "attendance", ":attendanceId", "approve"],
+              "variable": [{ "key": "attendanceId", "value": "attendance_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Reject Attendance (Head Only)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/attendance/:attendanceId/reject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "attendance", ":attendanceId", "reject"],
+              "variable": [{ "key": "attendanceId", "value": "attendance_id_here" }]
+            }
+          }
+        },
+        {
+          "name": "Get My Attendance Status (Student)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/my-attendance",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", ":eventId", "my-attendance"],
+              "variable": [{ "key": "eventId", "value": "event_id_here" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboards",
+      "item": [
+        {
+          "name": "Get Student Dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/dashboard/student",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dashboard", "student"]
+            }
+          }
+        },
+        {
+          "name": "Get Head Dashboard (Head Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/dashboard/head",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dashboard", "head"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
